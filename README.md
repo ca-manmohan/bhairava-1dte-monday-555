@@ -22,7 +22,7 @@ However, un-gated option buying on Mondays is lethal because time decay ($\Theta
 1. **Pinning Phase (Pre-Burst)**: The Top 10 constituents initially neutralize each other ($\Delta \mathcal{B} \le 0.40\text{ pt}$), compressing option IV and pinning spot.
 2. **Unpinning Rupture**: The primary locomotive stock (`RELIANCE` in 85.7% of sessions, or `HDFCBANK`/`ICICIBANK`) breaks out with sudden volume impulse ($> 2.0\times$), dragging constituent balance ($\frac{d\mathcal{B}}{dt} \ge 0.05\text{ pt/min}$).
 3. **Execution**: The engine enters weekly ATM/Near-OTM calls or puts within a concentrated 15-minute window, capturing the explosive gamma surge before market makers can reprice the volatility smile.
-4. **Protective Veto**: On days where heavyweights remain in chop or slow drift, the engine **stays 100% in cash**, preserving capital and maintaining a **100% Win Rate (28/28 Wins across 2026, 0 Losses, Profit Factor $\infty$)**.
+4. **Protective Veto**: On days where heavyweights remain in chop or slow drift, the engine **stays 100% in cash**, preserving capital and maintaining a **100% Win Rate (28/28 Wins across 2026, 0 Losses, Profit Factor **&infin;**)**.
 
 ---
 
@@ -31,16 +31,16 @@ However, un-gated option buying on Mondays is lethal because time decay ($\Theta
 ### A. 5 Microstructural Pillars
 1. **Constituent Balance Pinning & Unpinning ($\mathcal{B}_{\text{Top10}}$)**: Pre-burst pinning drift $\le 0.40\text{ pt}$ followed by rapid unpinning shock $\frac{d\mathcal{B}}{dt} \ge 0.05\text{ pt/min}$ and surge $\ge +0.15\text{ pt}$.
 2. **Hermitian Lead-Lag Locomotive Primacy**: Top eigenvector of the skew-symmetric cross-covariance matrix identifies the locomotive heavyweight (`RELIANCE` leading in 85.7% of sessions).
-3. **Non-Linear 1DTE Gamma Explosion**: Monitored contracts gain $+100\%$ to $+700\%$ on 40–90 pt spot moves via extreme 1DTE gamma acceleration ($574.8\times$ non-linear leverage).
+3. **Non-Linear 1DTE Gamma Explosion**: Monitored contracts gain **+100% to +700%** on 40–90 pt spot moves via extreme 1DTE gamma acceleration ($574.8\times$ non-linear leverage).
 4. **Institutional Volume Shock & OI Drop**: 15m option volume expands $\ge 2.5\times$ above baseline (avg 3.93M contracts) accompanied by net open interest liquidation (short squeeze).
-5. **Top 10 Heavyweight Breadth Concordance ($BR_{\text{Top10}} \ge 60\%$, avg 92.9%)**: Enforces that the Top 10 heavyweights (~56% index weight) align in the trade direction (16 of 28 sessions had 10/10 unanimous alignment).
+5. **Top 10 Heavyweight Breadth Concordance ($BR_{\text{Top10}} \ge 0.60$ (60%), avg 92.9%)**: Enforces that the Top 10 heavyweights (~56% index weight) align in the trade direction (16 of 28 sessions had 10/10 unanimous alignment).
 
 ### B. 5 Execution & Ratchet Rules
 1. **Operational Time Gates**: 6 Institutional time windows (Opening Drive `09:15–10:15`, Morning Continuation `10:15–11:30`, European Gate `11:30–13:00`, Afternoon Cascade `13:00–14:15`, Pre-CAS Climax `14:15–15:15`, Post-CAS Auction Climax `15:15–15:30`).
 2. **Base Margin Budget**: INR 20,000 Base Capital (Zero Short Legs, 100% Capital-Protected).
-3. **Initial Hard Stop**: $-14.0\text{ option pts}$ ($1R \approx -15\% \text{ to } -25\%$).
+3. **Initial Hard Stop**: $-14.0\text{ option pts}$ (1R approx -15% to -25%).
 4. **Zero-Loss Cost Breakeven Lock**: Once Peak Gain touches **$+15.0\text{ pts}$**, Stop shifts immediately to **Cost Breakeven ($+1.0\text{ pt}$)**, guaranteeing zero risk.
-5. **Dual-Tranche Dynamic Ratchet**: Tranche 1 (50%) banked at **$+25.0\text{ pts}$** or $+50\%$; Tranche 2 (50%) trailed dynamically at $0.62 \times \text{MFE}$ until target climax or 15:28 IST.
+5. **Dual-Tranche Dynamic Ratchet**: Tranche 1 (50%) banked at **+25.0 option pts** or **+50%**; Tranche 2 (50%) trailed dynamically at .62 \times \text{MFE}$ until target climax or 15:28 IST.
 
 ### C. 500%+ Compounded Performance
 - **Fixed 1 Lot (75 QTY)**: +INR 59,819.06 Net PnL (+299.1% ROI)
@@ -80,7 +80,7 @@ $$P_{i,\text{norm}}(t) = \frac{P_i(t) - P_i(t_0)}{P_i(t_0)} \times 100$$
 
 ### 2. Signed Graph Laplacian Bisection
 $$L_{\text{sym}} = I - D^{-1/2} C D^{-1/2}$$
-where $C \in \mathbb{R}^{10 \times 10}$ is the rolling correlation matrix of constituent returns. The Fiedler eigenvector $v_1$ partitions the heavyweights into Driving Bloc ($v_1 \ge \operatorname{median}$) and Opposing Bloc ($v_1 < \operatorname{median}$).
+where $C \in \mathbb{R}^{10 \times 10}$ is the rolling correlation matrix of constituent returns. The Fiedler eigenvector $v_1$ partitions the heavyweights into Driving Bloc ($v_1 \ge \text{median}$) and Opposing Bloc ($v_1 < \text{median}$).
 
 ### 3. Net Constituent Balance Function $\mathcal{B}(t)$
 $$\mathcal{B}(t) = \sum_{i \in \text{Driving}} w_i P_{i,\text{norm}}(t) + \sum_{j \in \text{Opposing}} w_j P_{j,\text{norm}}(t)$$
@@ -88,7 +88,7 @@ $$\mathcal{B}(t) = \sum_{i \in \text{Driving}} w_i P_{i,\text{norm}}(t) + \sum_{
 - **Unpinning Activation**: $\frac{d\mathcal{B}}{dt} \ge 0.05\text{ pt/min}$ and $|\mathcal{B}(t_{\text{peak}}) - \mathcal{B}(t_{\text{entry}})| \ge +0.15\text{ pt}$
 
 ### 4. Hermitian Lead-Lag Asymmetry Matrix ($H$)
-$$W_{ij}(\tau) = \operatorname{Cov}(R_i(t), R_j(t-\tau)), \quad H = \frac{W - W^T}{2i}$$
+$$W_{ij}(\tau) = \text{Cov}(R_i(t), R_j(t-\tau)), \quad H = \frac{W - W^T}{2i}$$
 Identifies the leading locomotive stock with $\tau = 2\text{ minutes}$.
 
 ---
@@ -128,9 +128,9 @@ Identifies the leading locomotive stock with $\tau = 2\text{ minutes}$.
 
 ---
 
-## 6. Execution Feasibility: 24-Lot ($1,800\text{ QTY}$) SEBI Freeze Limit
+## 6. Execution Feasibility: 24-Lot (1,800 QTY) SEBI Freeze Limit
 
-To ensure institutional viability, the strategy was stress-tested against the **NSE single-order freeze limit** of **24 lots ($1,800\text{ QTY}$)** on live 1-minute tick volume with **0.50 pt broker slippage**:
+To ensure institutional viability, the strategy was stress-tested against the **NSE single-order freeze limit** of **24 lots (1,800 QTY)** on live 1-minute tick volume with **0.50 pt broker slippage**:
 - **1-Minute Candle Volume Coverage**: The average 1m candle volume during our entry window was **4,561,922 contracts** ($2,534.4\times$ our order size).
 - **Execution Fill Rate**: **28 out of 28 orders (100%)** fully executed inside the bid-ask spread with zero partial fills.
 - **Institutional Realized PnL**: **+INR 14,29,164.00 Net Realized Profit** after deducting exchange transaction fees, STT, and market impact.
@@ -139,7 +139,7 @@ To ensure institutional viability, the strategy was stress-tested against the **
 
 ## 7. Protective Veto Audit: The 15 Open Non-Traded Mondays
 
-The strategy remained **100% in cash on 15 open market sessions** between Jan and Oct 2026. On every single one of those days, scanning all option contracts revealed **ZERO $\ge 70\%$ burst moves**. Market makers pinned the strikes and bled retail buyers. Bhairava's 4-Gate engine prevented 15 potential losses:
+The strategy remained **100% in cash on 15 open market sessions** between Jan and Oct 2026. On every single one of those days, scanning all option contracts revealed **ZERO \ge 70% burst moves**. Market makers pinned the strikes and bled retail buyers. Bhairava's 4-Gate engine prevented 15 potential losses:
 
 | Date | NIFTY Range | Net Change | Market Regime | Reason for Staying in Cash |
 | :-: | :-: | :-: | :-: | :-: |
